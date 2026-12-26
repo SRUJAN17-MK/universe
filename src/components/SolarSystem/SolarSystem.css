@@ -1,0 +1,276 @@
+.solar-section {
+  position: relative;
+  padding-block: var(--section-py);
+  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-primary) 100%);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.solar-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 2.25rem;
+}
+
+.solar-title {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--text-primary);
+}
+
+.solar-subtitle {
+  margin: 0;
+  max-width: 44ch;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.solar-workspace {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.solar-viewport-wrap {
+  grid-column: 1 / span 8;
+  position: relative;
+  min-height: clamp(420px, 60vh, 680px);
+  border: 1px solid var(--border-subtle);
+  background: radial-gradient(circle at center, rgba(16, 28, 46, 0.48) 0%, rgba(5, 7, 11, 0.96) 76%);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.solar-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+
+.solar-canvas:active {
+  cursor: grabbing;
+}
+
+.solar-hud-top {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  gap: 1rem;
+}
+
+.solar-hud-badge {
+  pointer-events: auto;
+  padding: 0.45rem 0.75rem;
+  background: rgba(5, 7, 11, 0.8);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.solar-controls {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.solar-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0 0.65rem;
+  background: rgba(9, 14, 22, 0.86);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color var(--duration-fast), color var(--duration-fast);
+}
+
+.solar-ctrl-btn:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.solar-hover-tooltip {
+  position: absolute;
+  pointer-events: none;
+  padding: 0.6rem 0.8rem;
+  background: rgba(9, 14, 22, 0.92);
+  border: 1px solid var(--accent-cyan);
+  min-width: 170px;
+  z-index: 5;
+  transform: translate(14px, -50%);
+}
+
+.solar-tooltip-name {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.solar-tooltip-meta {
+  margin-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--accent-cyan);
+}
+
+.solar-hud-bottom {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+/* Right Column: Accessible Planet Selector & Quick Telemetry */
+.solar-sidebar {
+  grid-column: 9 / -1;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-subtle);
+  background: rgba(9, 14, 22, 0.82);
+}
+
+.solar-sidebar-head {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.solar-planet-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+
+.solar-planet-item + .solar-planet-item {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.solar-planet-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1.25rem;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration-fast);
+}
+
+.solar-planet-btn:hover {
+  background: rgba(112, 221, 242, 0.05);
+}
+
+.solar-planet-btn[aria-pressed='true'] {
+  background: rgba(112, 221, 242, 0.1);
+  box-shadow: inset 2px 0 0 var(--accent-cyan);
+}
+
+.solar-planet-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.solar-planet-name {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.solar-planet-class {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+}
+
+.solar-planet-au {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-cyan);
+}
+
+.solar-sidebar-foot {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 1080px) {
+  .solar-viewport-wrap {
+    grid-column: 1 / -1;
+    min-height: 460px;
+  }
+
+  .solar-sidebar {
+    grid-column: 1 / -1;
+  }
+
+  .solar-planet-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .solar-planet-item + .solar-planet-item {
+    border-top: none;
+  }
+
+  .solar-planet-item {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+}
+
+@media (max-width: 600px) {
+  .solar-viewport-wrap {
+    min-height: 360px;
+  }
+
+  .solar-hud-bottom {
+    display: none;
+  }
+}
