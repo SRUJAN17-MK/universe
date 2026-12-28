@@ -15,8 +15,10 @@ import {
 } from 'lucide-react';
 import {
   COSMIC_SCALES,
+  LOCAL_GROUP_GALAXIES,
   SEARCHABLE_OBJECTS,
   SOLAR_PLANETS,
+  type LocalGroupGalaxyData,
   type SolarPlanetData,
 } from '../../data/infiniteUniverseData';
 import './UniverseHUD.css';
@@ -27,6 +29,8 @@ interface UniverseHUDProps {
   onSetZoom: (z: number) => void;
   selectedPlanet: SolarPlanetData | null;
   onSelectPlanet: (p: SolarPlanetData | null) => void;
+  selectedGalaxy: LocalGroupGalaxyData | null;
+  onSelectGalaxy: (g: LocalGroupGalaxyData | null) => void;
   isReducedMotion: boolean;
   onToggleReducedMotion: () => void;
   isSoundOn: boolean;
@@ -39,6 +43,8 @@ export function UniverseHUD({
   onSetZoom,
   selectedPlanet,
   onSelectPlanet,
+  selectedGalaxy,
+  onSelectGalaxy,
   isReducedMotion,
   onToggleReducedMotion,
   isSoundOn,
@@ -48,7 +54,7 @@ export function UniverseHUD({
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
 
-  const activeScaleIndex = Math.min(6, Math.max(0, Math.round(liveZoom)));
+  const activeScaleIndex = Math.min(11, Math.max(0, Math.round(liveZoom)));
   const activeScale = COSMIC_SCALES[activeScaleIndex];
 
   const searchResults = useMemo(() => {
@@ -67,8 +73,14 @@ export function UniverseHUD({
     if (item.planetId) {
       const found = SOLAR_PLANETS.find((p) => p.id === item.planetId) || null;
       onSelectPlanet(found);
+      onSelectGalaxy(null);
+    } else if (item.galaxyId) {
+      const foundG = LOCAL_GROUP_GALAXIES.find((g) => g.id === item.galaxyId) || null;
+      onSelectGalaxy(foundG);
+      onSelectPlanet(null);
     } else {
       onSelectPlanet(null);
+      onSelectGalaxy(null);
     }
     setSearchOpen(false);
     setPanelOpen(true);
@@ -146,10 +158,16 @@ export function UniverseHUD({
               <span className="uhud-panel-eyebrow">
                 {selectedPlanet
                   ? `SOLAR SYSTEM // ${selectedPlanet.classification}`
-                  : `SCALE 0${activeScale.index + 1} // ${activeScale.subtitle}`}
+                  : selectedGalaxy
+                    ? `LOCAL GROUP // ${selectedGalaxy.designation}`
+                    : `SCALE ${String(activeScale.index + 1).padStart(2, '0')} // ${activeScale.subtitle}`}
               </span>
               <h1 className="uhud-panel-title">
-                {selectedPlanet ? selectedPlanet.name : activeScale.name}
+                {selectedPlanet
+                  ? selectedPlanet.name
+                  : selectedGalaxy
+                    ? selectedGalaxy.name
+                    : activeScale.name}
               </h1>
             </div>
             <button
@@ -195,6 +213,39 @@ export function UniverseHUD({
                     Back to Solar System Overview
                   </button>
                 </>
+              ) : selectedGalaxy ? (
+                <>
+                  <p className="uhud-panel-desc">{selectedGalaxy.description}</p>
+                  <div className="uhud-metrics">
+                    <div className="uhud-metric">
+                      <span className="uhud-metric-label">Classification</span>
+                      <span className="uhud-metric-val">{selectedGalaxy.classification}</span>
+                    </div>
+                    <div className="uhud-metric">
+                      <span className="uhud-metric-label">Diameter</span>
+                      <span className="uhud-metric-val">{selectedGalaxy.diameterLy}</span>
+                    </div>
+                    <div className="uhud-metric">
+                      <span className="uhud-metric-label">Distance</span>
+                      <span className="uhud-metric-val">{selectedGalaxy.distanceFromEarth}</span>
+                    </div>
+                    <div className="uhud-metric">
+                      <span className="uhud-metric-label">Estimated Stars</span>
+                      <span className="uhud-metric-val">{selectedGalaxy.estimatedStars}</span>
+                    </div>
+                    <div className="uhud-metric" style={{ gridColumn: '1 / -1' }}>
+                      <span className="uhud-metric-label">Total Mass (incl. Dark Matter)</span>
+                      <span className="uhud-metric-val">{selectedGalaxy.totalMass}</span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="uhud-btn"
+                    onClick={() => onSelectGalaxy(null)}
+                  >
+                    Back to Local Group Overview
+                  </button>
+                </>
               ) : (
                 <>
                   <p className="uhud-panel-desc">{activeScale.description}</p>
@@ -207,7 +258,7 @@ export function UniverseHUD({
                     ))}
                   </div>
 
-                  {activeScale.index === 2 && (
+                  {activeScale.index === 1 && (
                     <div>
                       <span
                         className="uhud-metric-label"
@@ -225,6 +276,30 @@ export function UniverseHUD({
                             onClick={() => onSelectPlanet(p)}
                           >
                             {p.name}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {activeScale.index === 7 && (
+                    <div>
+                      <span
+                        className="uhud-metric-label"
+                        style={{ display: 'block', marginBottom: '0.4rem' }}
+                      >
+                        Select Local Group Galaxy
+                      </span>
+                      <div className="uhud-planet-pills">
+                        {LOCAL_GROUP_GALAXIES.map((g) => (
+                          <button
+                            key={g.id}
+                            type="button"
+                            className="uhud-planet-pill"
+                            aria-pressed={false}
+                            onClick={() => onSelectGalaxy(g)}
+                          >
+                            {g.name}
                           </button>
                         ))}
                       </div>
@@ -255,7 +330,7 @@ export function UniverseHUD({
               SCALE: {activeScale.scaleSpan} ({activeScale.logMeters})
             </span>
             <span className="uhud-scale-badge" style={{ color: 'var(--text-muted)' }}>
-              ZOOM {liveZoom.toFixed(2)} / 6.00
+              ZOOM {liveZoom.toFixed(2)} / 11.00
             </span>
           </div>
 
@@ -272,8 +347,8 @@ export function UniverseHUD({
             <button
               type="button"
               className="uhud-btn"
-              onClick={() => onSetZoom(Math.min(6, Number((targetZoom + 0.5).toFixed(2))))}
-              aria-label="Zoom out toward Cosmic Web"
+              onClick={() => onSetZoom(Math.min(11, Number((targetZoom + 0.5).toFixed(2))))}
+              aria-label="Zoom out toward Universe"
               title="Zoom out"
             >
               <ZoomOut size={13} aria-hidden="true" />
@@ -283,6 +358,7 @@ export function UniverseHUD({
               className="uhud-btn"
               onClick={() => {
                 onSelectPlanet(null);
+                onSelectGalaxy(null);
                 onSetZoom(0);
               }}
               aria-label="Reset camera to Earth"
@@ -301,11 +377,12 @@ export function UniverseHUD({
               className="uhud-stage-btn"
               aria-current={activeScaleIndex === s.index ? 'step' : undefined}
               onClick={() => {
-                if (s.index !== 2) onSelectPlanet(null);
+                if (s.index !== 1) onSelectPlanet(null);
+                if (s.index !== 7) onSelectGalaxy(null);
                 onSetZoom(s.index);
               }}
             >
-              <span className="uhud-stage-idx">0{s.index + 1}</span>
+              <span className="uhud-stage-idx">{String(s.index + 1).padStart(2, '0')}</span>
               <span className="uhud-stage-label">{s.name}</span>
             </button>
           ))}

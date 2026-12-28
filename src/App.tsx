@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { type SolarPlanetData } from './data/infiniteUniverseData';
+import {
+  type LocalGroupGalaxyData,
+  type SolarPlanetData,
+} from './data/infiniteUniverseData';
 import { ambientAudio } from './engine/ambientAudio';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { UniverseCanvas } from './components/InfiniteUniverse/UniverseCanvas';
@@ -27,6 +30,7 @@ function InfiniteUniverseExperience({
   const [targetZoom, setTargetZoom] = useState(0);
   const [liveZoom, setLiveZoom] = useState(0);
   const [selectedPlanet, setSelectedPlanet] = useState<SolarPlanetData | null>(null);
+  const [selectedGalaxy, setSelectedGalaxy] = useState<LocalGroupGalaxyData | null>(null);
   const [isSoundOn, setIsSoundOn] = useState(false);
 
   const handleToggleSound = useCallback(() => {
@@ -47,10 +51,11 @@ function InfiniteUniverseExperience({
       if (e.key === '=' || e.key === '+') {
         setTargetZoom((z) => Math.max(0, Number((z - 0.5).toFixed(2))));
       } else if (e.key === '-' || e.key === '_') {
-        setTargetZoom((z) => Math.min(6, Number((z + 0.5).toFixed(2))));
-      } else if (e.key >= '1' && e.key <= '7') {
+        setTargetZoom((z) => Math.min(11, Number((z + 0.5).toFixed(2))));
+      } else if (e.key >= '1' && e.key <= '9') {
         const idx = Number(e.key) - 1;
-        if (idx !== 2) setSelectedPlanet(null);
+        if (idx !== 1) setSelectedPlanet(null);
+        if (idx !== 7) setSelectedGalaxy(null);
         setTargetZoom(idx);
       }
     };
@@ -66,6 +71,8 @@ function InfiniteUniverseExperience({
         onLiveZoomUpdate={setLiveZoom}
         selectedPlanetId={selectedPlanet?.id ?? null}
         onSelectPlanet={setSelectedPlanet}
+        selectedGalaxyId={selectedGalaxy?.id ?? null}
+        onSelectGalaxy={setSelectedGalaxy}
         isReducedMotion={isReducedMotion}
       />
       <UniverseHUD
@@ -74,6 +81,8 @@ function InfiniteUniverseExperience({
         onSetZoom={setTargetZoom}
         selectedPlanet={selectedPlanet}
         onSelectPlanet={setSelectedPlanet}
+        selectedGalaxy={selectedGalaxy}
+        onSelectGalaxy={setSelectedGalaxy}
         isReducedMotion={isReducedMotion}
         onToggleReducedMotion={onToggleReducedMotion}
         isSoundOn={isSoundOn}

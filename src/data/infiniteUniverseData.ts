@@ -32,12 +32,25 @@ export interface SolarPlanetData {
   description: string;
 }
 
+export interface LocalGroupGalaxyData {
+  id: string;
+  name: string;
+  designation: string;
+  classification: string;
+  diameterLy: string;
+  distanceFromEarth: string;
+  estimatedStars: string;
+  totalMass: string;
+  description: string;
+}
+
 export interface SearchableObject {
   id: string;
   name: string;
   category: 'Planet' | 'Star' | 'Moon' | 'Galaxy' | 'Cluster' | 'Structure';
   scaleIndex: number;
   planetId?: string;
+  galaxyId?: string;
   distance: string;
   summary: string;
 }
@@ -47,52 +60,28 @@ export const COSMIC_SCALES: CosmicScaleInfo[] = [
     index: 0,
     id: 'earth',
     name: 'Earth',
-    subtitle: 'Low-Earth Orbital Horizon',
+    subtitle: 'Planetary & Cislunar Horizon',
     scaleSpan: '12,742 km Ø',
     logMeters: '10⁷ m',
     classification: 'Terrestrial Ocean World',
     description:
-      'Viewing Earth from low orbit reveals the thin blue Rayleigh-scattered atmosphere, dynamic tropospheric cloud systems, continental shelves, and the sharp day-night solar terminator.',
+      'Starting at Earth reveals the thin Rayleigh-scattered atmosphere, tropospheric cloud systems, continental shelves, and the Moon orbiting at 384,400 km.',
     metrics: [
       { label: 'Mean Diameter', value: '12,742 km' },
       { label: 'Distance from Sun', value: '1.00 AU (149.6M km)' },
       { label: 'Rotation Period', value: '23h 56m 04s' },
-      { label: 'Orbital Period', value: '365.256 days' },
+      { label: 'Lunar Distance', value: '384,400 km' },
     ],
     features: [
       'Nitrogen-oxygen atmosphere (78% N₂, 21% O₂)',
       'Liquid water hydrosphere covering 71% of surface',
-      'Active magnetosphere shielding against solar wind',
+      'Tidally locked Moon stabilizing axial tilt',
     ],
     scientificNote:
       'Natural Earth surface, clouds, night lights, and Moon textures sourced from NASA/Three.js public-domain planetary maps with procedural fallback.',
   },
   {
     index: 1,
-    id: 'earth-orbit',
-    name: 'Earth–Moon System',
-    subtitle: 'Cislunar Space',
-    scaleSpan: '768,800 km span',
-    logMeters: '10⁸·⁶ m',
-    classification: 'Planetary-Satellite Binary',
-    description:
-      'Pulling back beyond geosynchronous altitude reveals Earth suspended in deep space alongside the Moon, orbiting their shared barycenter every 27.3 days.',
-    metrics: [
-      { label: 'Lunar Semi-Major Axis', value: '384,400 km' },
-      { label: 'Moon Diameter', value: '3,474.8 km' },
-      { label: 'Sidereal Month', value: '27.32 days' },
-      { label: 'Escape Velocity', value: '11.186 km/s' },
-    ],
-    features: [
-      'Tidally locked lunar rotation',
-      'Stabilized 23.44° terrestrial axial obliquity',
-      'Lagrangian L1–L5 gravitational equilibria',
-    ],
-    scientificNote:
-      'Orbital distance between Earth and the Moon is compressed relative to planetary radii so both bodies remain visible in frame.',
-  },
-  {
-    index: 2,
     id: 'solar-system',
     name: 'Solar System',
     subtitle: 'Heliocentric Planetary Plane',
@@ -100,7 +89,7 @@ export const COSMIC_SCALES: CosmicScaleInfo[] = [
     logMeters: '10¹²·⁹ m',
     classification: 'G2V Stellar System',
     description:
-      'Eight major planets orbit the Sun along a nearly flat ecliptic plane: four compact rocky terrestrial worlds inside the frost line, and four giant gas and ice worlds beyond.',
+      'Eight major planets orbit the Sun along the ecliptic plane: four rocky terrestrial worlds inside the frost line, and four gas and ice giants beyond.',
     metrics: [
       { label: 'Host Star', value: 'Sol (G2V Main Sequence)' },
       { label: 'Solar Mass', value: '1.989 × 10³⁰ kg' },
@@ -108,27 +97,123 @@ export const COSMIC_SCALES: CosmicScaleInfo[] = [
       { label: 'System Age', value: '4.603 Billion yr' },
     ],
     features: [
-      'Inner rocky planets: Mercury, Venus, Earth, Mars',
+      'Inner rocky worlds: Mercury, Venus, Earth, Mars',
       'Outer giants: Jupiter, Saturn, Uranus, Neptune',
-      'Select any planet in the 3D scene to inspect its data',
+      'Click any planet in 3D or below to inspect its telemetry',
     ],
     scientificNote:
-      'Planetary radii and orbital spacing use logarithmic compression so all eight orbits can be explored simultaneously.',
+      'Planetary radii and orbital spacing use logarithmic compression so all eight orbits remain visible simultaneously.',
+  },
+  {
+    index: 2,
+    id: 'oort-cloud',
+    name: 'Oort Cloud',
+    subtitle: 'Outer Cometary Reservoir',
+    scaleSpan: '~2 Light-Years Ø (100,000 AU)',
+    logMeters: '10¹⁶ m',
+    classification: 'Spherical Icy Planetesimal Shell',
+    description:
+      'A vast theoretical spherical shell of trillions of icy planetesimals surrounding the Solar System at the outer edge of the Sun’s gravitational Hill sphere.',
+    metrics: [
+      { label: 'Inner Boundary', value: '~2,000 AU' },
+      { label: 'Outer Boundary', value: '~100,000 AU (~1.58 ly)' },
+      { label: 'Composition', value: 'Water, Ammonia & Methane Ice' },
+      { label: 'Estimated Bodies', value: 'Trillions (>1 km)' },
+    ],
+    features: [
+      'Source of long-period comets perturbed by galactic tides',
+      'Marks the gravitational boundary of the Solar System',
+      'Inner Hills cloud disk transitioning to outer spherical shell',
+    ],
+    scientificNote:
+      'Illustrative spherical distribution representing the theoretical Oort Cloud cometary reservoir.',
   },
   {
     index: 3,
+    id: 'local-interstellar-cloud',
+    name: 'Local Interstellar Cloud',
+    subtitle: 'The Local Fluff',
+    scaleSpan: '~30 Light-Years Ø',
+    logMeters: '10¹⁷·⁵ m',
+    classification: 'Warm Ionized Interstellar Cloud',
+    description:
+      'Our Solar System is currently passing through a 30-light-year-wide wispy cloud of partially ionized hydrogen and helium alongside Alpha Centauri and Sirius.',
+    metrics: [
+      { label: 'Cloud Diameter', value: '~30 Light-Years' },
+      { label: 'Gas Temperature', value: '~7,000 K (low density)' },
+      { label: 'Atom Density', value: '~0.3 atoms / cm³' },
+      { label: 'Nearest Star', value: 'Proxima Centauri (4.24 ly)' },
+    ],
+    features: [
+      'Heliosphere shields planets from interstellar plasma',
+      'Contains Sol, Alpha Centauri, Epsilon Eridani, Vega',
+      'Solar System will exit the cloud in ~10,000–20,000 years',
+    ],
+    scientificNote:
+      'Illustrative interstellar gas cloud and nearby stellar neighborhood around Sol.',
+  },
+  {
+    index: 4,
+    id: 'local-bubble',
+    name: 'Local Bubble',
+    subtitle: 'Supernova-Carved Cavity',
+    scaleSpan: '~300 Light-Years Ø',
+    logMeters: '10¹⁸·⁵ m',
+    classification: 'Hot Low-Density ISM Cavity',
+    description:
+      'A 300-light-year-wide peanut-shaped cavity in the interstellar medium carved out by ~15–20 supernovae over the past 10–20 million years.',
+    metrics: [
+      { label: 'Cavity Span', value: '~300–1,000 ly' },
+      { label: 'Interior Plasma Temp', value: '~1 Million K' },
+      { label: 'Interior Density', value: '~0.005 atoms / cm³' },
+      { label: 'Origin', value: '14–20 Core-Collapse Supernovae' },
+    ],
+    features: [
+      'Surrounded by dense, cold star-forming molecular shells',
+      'Hosts Sco-Cen, Taurus, and Chamaeleon star-forming regions',
+      'Emits soft diffuse X-rays from hot ionized gas',
+    ],
+    scientificNote:
+      'Illustrative 3D cavity showing the rarefied Local Bubble surrounded by dense molecular cloud walls.',
+  },
+  {
+    index: 5,
+    id: 'orion-arm',
+    name: 'Orion Arm',
+    subtitle: 'Orion–Cygnus Spiral Spur',
+    scaleSpan: '~10,000 Light-Years',
+    logMeters: '10²⁰ m',
+    classification: 'Minor Galactic Spiral Spur',
+    description:
+      'A 3,500-light-year-wide spiral arm segment nestled between the Sagittarius and Perseus arms, home to the Orion Nebula, Betelgeuse, and our Solar System.',
+    metrics: [
+      { label: 'Arm Width', value: '~3,500 ly' },
+      { label: 'Arm Length', value: '~10,000+ ly' },
+      { label: 'Inner Neighbor', value: 'Carina–Sagittarius Arm' },
+      { label: 'Outer Neighbor', value: 'Perseus Arm' },
+    ],
+    features: [
+      'Rich in young OB star associations and H-II nebulae',
+      'Contains the Orion Molecular Cloud Complex (M42)',
+      'Sol orbits near the inner edge of the Orion Spur',
+    ],
+    scientificNote:
+      'Illustrative spiral-spur segment highlighting stellar nurseries and dust lanes around Sol.',
+  },
+  {
+    index: 6,
     id: 'milky-way',
     name: 'Milky Way Galaxy',
-    subtitle: 'Orion–Cygnus Spur',
+    subtitle: 'Galactic Disk & Barred Core',
     scaleSpan: '105,700 Light-Years Ø',
     logMeters: '10²¹ m',
     classification: 'Barred Spiral Galaxy (SBbc)',
     description:
-      'Our Solar System resides roughly 26,600 light-years from the Galactic Center, completing one galactic orbit every 225–250 million years amidst 100 to 400 billion stars.',
+      'Our Solar System resides 26,670 light-years from the Galactic Center, completing one orbit every ~230 million years amidst 100 to 400 billion stars.',
     metrics: [
       { label: 'Disk Diameter', value: '105,700 ly' },
       { label: 'Estimated Stars', value: '100–400 Billion' },
-      { label: 'Solar Galactocentric Dist', value: '26,670 ly' },
+      { label: 'Galactocentric Dist', value: '26,670 ly' },
       { label: 'Galactic Year', value: '~230 Million yr' },
     ],
     features: [
@@ -140,15 +225,15 @@ export const COSMIC_SCALES: CosmicScaleInfo[] = [
       'Illustrative N-body style spiral particle distribution modeled after SBbc barred-spiral morphology.',
   },
   {
-    index: 4,
-    id: 'galaxy-groups',
+    index: 7,
+    id: 'local-group',
     name: 'Local Group',
     subtitle: 'Intergalactic Neighborhood',
     scaleSpan: '10 Million Light-Years Ø',
     logMeters: '10²³ m',
     classification: 'Gravitationally Bound Galaxy Group',
     description:
-      'The Milky Way and the Andromeda Galaxy (M31) dominate a dumbbell-shaped group of more than 80 galaxies, including Triangulum (M33) and the Magellanic Clouds.',
+      'The Milky Way and Andromeda (M31) anchor a dumbbell-shaped group of 80+ galaxies including Triangulum (M33) and the Magellanic Clouds.',
     metrics: [
       { label: 'Group Diameter', value: '~10 Million ly' },
       { label: 'Member Galaxies', value: '80+ (mostly dwarfs)' },
@@ -158,58 +243,106 @@ export const COSMIC_SCALES: CosmicScaleInfo[] = [
     features: [
       'Milky Way & Andromeda (M31) binary mass anchors',
       'Triangulum Galaxy (M33) third-largest member',
-      'Large & Small Magellanic Cloud satellites',
+      'Click any galaxy in 3D or below for detailed telemetry',
     ],
     scientificNote:
-      'Relative 3D positions of major Local Group members are shown with scaled galactic disks for legibility.',
+      'Relative 3D positions of major Local Group members with scaled galactic disks for clarity.',
   },
   {
-    index: 5,
-    id: 'galaxy-clusters',
-    name: 'Virgo & Laniakea Basin',
-    subtitle: 'Supercluster Architecture',
-    scaleSpan: '520 Million Light-Years',
-    logMeters: '10²⁴·⁷ m',
-    classification: 'Supercluster / Gravitational Basin',
+    index: 8,
+    id: 'virgo-supercluster',
+    name: 'Virgo Supercluster',
+    subtitle: 'Local Supercluster Complex',
+    scaleSpan: '110 Million Light-Years Ø',
+    logMeters: '10²⁴ m',
+    classification: 'Flattened Supercluster',
     description:
-      'Galaxies congregate into rich clusters like Virgo and Fornax, flowing along gravitational streams toward the Great Attractor inside the Laniakea Supercluster.',
+      'A vast flattened assembly of at least 100 galaxy groups and clusters centered on the massive Virgo Cluster (M87), with the Local Group residing on its outer periphery.',
     metrics: [
-      { label: 'Laniakea Span', value: '~520 Million ly' },
+      { label: 'Diameter', value: '~110 Million ly' },
       { label: 'Virgo Cluster Dist', value: '53.8 Million ly' },
+      { label: 'Galaxy Groups', value: '~100+ Clusters & Groups' },
+      { label: 'Total Mass', value: '~1.48 × 10¹⁵ M☉' },
+    ],
+    features: [
+      'Dominated by the Virgo Cluster containing ~2,000 galaxies',
+      'Includes M87 giant elliptical and its supermassive black hole',
+      'Connected to surrounding clusters by galaxy bridges',
+    ],
+    scientificNote:
+      'Illustrative supercluster distribution centered on the Virgo Cluster core.',
+  },
+  {
+    index: 9,
+    id: 'laniakea-supercluster',
+    name: 'Laniakea Supercluster',
+    subtitle: 'Immeasurable Heaven Watershed',
+    scaleSpan: '520 Million Light-Years Ø',
+    logMeters: '10²⁴·⁷ m',
+    classification: 'Gravitational Supercluster Basin',
+    description:
+      'Defined by cosmic velocity flows, Laniakea encompasses 100,000 galaxies—including the Virgo Supercluster—all streaming inward toward the Great Attractor.',
+    metrics: [
+      { label: 'Basin Span', value: '~520 Million ly' },
       { label: 'Estimated Galaxies', value: '~100,000' },
+      { label: 'Gravitational Core', value: 'Great Attractor (Norma)' },
       { label: 'Total Mass', value: '~10¹⁷ M☉' },
     ],
     features: [
-      'Virgo Cluster core containing M87 giant elliptical',
-      'Peculiar velocity streams converging on Great Attractor',
-      'Intercluster hot X-ray emitting plasma',
+      'Curved peculiar-velocity streamlines converging on Great Attractor',
+      'Encompasses Virgo, Hydra–Centaurus, and Pavo–Indus lobes',
+      'Bordered by neighboring Shapley and Perseus–Pisces basins',
     ],
     scientificNote:
-      'Illustrative cluster-node visualization representing gravitational basins and galaxy-cluster concentrations.',
+      'Illustrative gravitational watershed inspired by Tully et al. (2014) cosmic flow mapping.',
   },
   {
-    index: 6,
-    id: 'cosmic-web',
-    name: 'The Cosmic Web',
-    subtitle: 'Observable Universe Horizon',
+    index: 10,
+    id: 'observable-universe',
+    name: 'Observable Universe',
+    subtitle: 'Cosmic Web & Particle Horizon',
     scaleSpan: '93 Billion Light-Years Ø',
     logMeters: '10²⁶·⁹ m',
-    classification: 'Large-Scale Filamentary Structure',
+    classification: 'Large-Scale Filamentary Cosmic Web',
     description:
-      'On the grandest scales, gravity has sculpted dark matter and baryonic gas into an interconnected web of luminous filaments, dense supercluster nodes, and vast cosmic voids.',
+      'The spherical region of space from which light has had time to reach Earth since the Big Bang 13.79 billion years ago, revealing a vast web of dark-matter filaments and voids.',
     metrics: [
-      { label: 'Observable Diameter', value: '93 Billion ly' },
+      { label: 'Comoving Diameter', value: '93 Billion ly' },
       { label: 'Age of Universe', value: '13.79 Billion yr' },
-      { label: 'Filament Lengths', value: '150–300 Million ly' },
-      { label: 'Hubble Constant', value: '~67.4–73 km/s/Mpc' },
+      { label: 'Estimated Galaxies', value: '~2 Trillion' },
+      { label: 'Horizon Boundary', value: 'CMB Last Scattering' },
     ],
     features: [
-      'Dark-matter gravitational scaffolding',
-      'Supercluster nodes at filament intersections',
-      'Low-density cosmic voids spanning hundreds of Mly',
+      'Interconnected galaxy filaments spanning 150–300 Mly',
+      'Supercluster nodes separated by vast cosmic voids',
+      'Bounded by the Cosmic Microwave Background horizon',
     ],
     scientificNote:
-      'Illustrative large-scale structure visualization inspired by ΛCDM cosmological simulations and galaxy redshift surveys.',
+      'Illustrative ΛCDM-inspired cosmic web enclosed within our observable particle horizon.',
+  },
+  {
+    index: 11,
+    id: 'universe',
+    name: 'The Universe',
+    subtitle: 'Beyond the Particle Horizon',
+    scaleSpan: 'Unknown / Potentially Infinite',
+    logMeters: '> 10²⁷ m',
+    classification: 'Spacetime Continuum',
+    description:
+      'Our 93-billion-light-year Observable Universe is a finite bubble of light within a vastly larger—and potentially infinite—cosmos whose full extent lies beyond our causal horizon.',
+    metrics: [
+      { label: 'Spatial Curvature', value: 'Flat (Ωₖ ≈ 0.000 ± 0.005)' },
+      { label: 'Minimum Extent', value: '> 250× Observable Volume' },
+      { label: 'Energy Density', value: '68.5% Dark Energy · 26.5% DM' },
+      { label: 'Baryonic Matter', value: '~4.9%' },
+    ],
+    features: [
+      'Cosmic inflation implies space extends far beyond the horizon',
+      'Accelerating expansion driven by dark energy (Λ)',
+      'Observable Hubble sphere shown embedded in the greater cosmos',
+    ],
+    scientificNote:
+      'Conceptual visualization of our finite Observable Horizon suspended within the greater Universe beyond.',
   },
 ];
 
@@ -369,6 +502,81 @@ export const SOLAR_PLANETS: SolarPlanetData[] = [
   },
 ];
 
+export const LOCAL_GROUP_GALAXIES: LocalGroupGalaxyData[] = [
+  {
+    id: 'milky-way',
+    name: 'Milky Way',
+    designation: 'Local Group Primary',
+    classification: 'Barred Spiral (SBbc)',
+    diameterLy: '105,700 ly',
+    distanceFromEarth: '26,670 ly (to Core)',
+    estimatedStars: '100–400 Billion',
+    totalMass: '~1.5 × 10¹² M☉',
+    description:
+      'Our home galaxy and the second-largest member of the Local Group. A central stellar bar feeds four major spiral arms, surrounded by a vast dark-matter halo and over 150 globular clusters.',
+  },
+  {
+    id: 'andromeda',
+    name: 'Andromeda',
+    designation: 'M31 / NGC 224',
+    classification: 'Spiral Galaxy (SA(s)b)',
+    diameterLy: '152,000 ly',
+    distanceFromEarth: '2.537 Million ly',
+    estimatedStars: '~1 Trillion',
+    totalMass: '~1.5 × 10¹² M☉',
+    description:
+      'The largest galaxy in the Local Group, containing roughly twice as many stars as the Milky Way. Approaching us at ~110 km/s, it will merge with the Milky Way in ~4.5 billion years.',
+  },
+  {
+    id: 'triangulum',
+    name: 'Triangulum',
+    designation: 'M33 / NGC 598',
+    classification: 'Unbarred Spiral (SA(s)cd)',
+    diameterLy: '61,100 ly',
+    distanceFromEarth: '2.73 Million ly',
+    estimatedStars: '~40 Billion',
+    totalMass: '~5 × 10¹⁰ M☉',
+    description:
+      'The third-largest member of the Local Group and likely a gravitationally bound companion to Andromeda. It exhibits rapid star formation in prominent H-II nebulae like NGC 604.',
+  },
+  {
+    id: 'lmc',
+    name: 'Large Magellanic Cloud',
+    designation: 'LMC / PGC 17223',
+    classification: 'Magellanic Spiral (SB(s)m)',
+    diameterLy: '32,200 ly',
+    distanceFromEarth: '163,000 ly',
+    estimatedStars: '~30 Billion',
+    totalMass: '~1.38 × 10¹¹ M☉',
+    description:
+      'The brightest satellite galaxy of the Milky Way, home to the Tarantula Nebula—the most active starburst region in the entire Local Group.',
+  },
+  {
+    id: 'smc',
+    name: 'Small Magellanic Cloud',
+    designation: 'SMC / NGC 292',
+    classification: 'Dwarf Irregular (dIrr)',
+    diameterLy: '18,900 ly',
+    distanceFromEarth: '200,000 ly',
+    estimatedStars: '~3 Billion',
+    totalMass: '~6.5 × 10⁹ M☉',
+    description:
+      'A metal-poor dwarf irregular galaxy gravitationally paired with the LMC. Tidal interactions with the Milky Way have drawn a long Magellanic Stream of hydrogen gas.',
+  },
+  {
+    id: 'ngc-6822',
+    name: "Barnard's Galaxy",
+    designation: 'NGC 6822 / IC 4895',
+    classification: 'Barred Dwarf Irregular (IB(s)m)',
+    diameterLy: '7,000 ly',
+    distanceFromEarth: '1.63 Million ly',
+    estimatedStars: '~10 Million',
+    totalMass: '~1 × 10⁹ M☉',
+    description:
+      'An isolated dwarf irregular galaxy not bound to either the Milky Way or Andromeda, rich in young blue stars and emission nebulae.',
+  },
+];
+
 export const SEARCHABLE_OBJECTS: SearchableObject[] = [
   {
     id: 'obj-earth',
@@ -382,7 +590,7 @@ export const SEARCHABLE_OBJECTS: SearchableObject[] = [
     id: 'obj-moon',
     name: 'The Moon (Luna)',
     category: 'Moon',
-    scaleIndex: 1,
+    scaleIndex: 0,
     distance: '384,400 km',
     summary: 'Earth’s natural satellite, 3,474.8 km diameter, tidally locked in cislunar orbit.',
   },
@@ -390,7 +598,7 @@ export const SEARCHABLE_OBJECTS: SearchableObject[] = [
     id: 'obj-sun',
     name: 'The Sun (Sol)',
     category: 'Star',
-    scaleIndex: 2,
+    scaleIndex: 1,
     distance: '1.00 AU',
     summary: 'G2V yellow-white main sequence star containing 99.86% of Solar System mass.',
   },
@@ -398,16 +606,48 @@ export const SEARCHABLE_OBJECTS: SearchableObject[] = [
     id: `obj-${p.id}`,
     name: p.name,
     category: 'Planet' as const,
-    scaleIndex: 2,
+    scaleIndex: 1,
     planetId: p.id,
     distance: p.distanceAU,
     summary: `${p.classification} — ${p.diameterKm} diameter, ${p.orbitalPeriod} orbit.`,
   })),
   {
+    id: 'obj-oort-cloud',
+    name: 'Oort Cloud',
+    category: 'Structure',
+    scaleIndex: 2,
+    distance: '2,000–100,000 AU',
+    summary: 'Spherical shell of icy planetesimals and long-period comets.',
+  },
+  {
+    id: 'obj-local-cloud',
+    name: 'Local Interstellar Cloud',
+    category: 'Structure',
+    scaleIndex: 3,
+    distance: '~30 ly Ø',
+    summary: 'Warm ionized hydrogen-helium cloud currently enveloping the Solar System.',
+  },
+  {
+    id: 'obj-local-bubble',
+    name: 'Local Bubble',
+    category: 'Structure',
+    scaleIndex: 4,
+    distance: '~300 ly Ø',
+    summary: 'Supernova-carved hot low-density cavity in the Milky Way ISM.',
+  },
+  {
+    id: 'obj-orion-arm',
+    name: 'Orion Arm',
+    category: 'Structure',
+    scaleIndex: 5,
+    distance: '~3,500 ly wide',
+    summary: 'Minor spiral spur hosting Sol, Orion Nebula (M42), and Betelgeuse.',
+  },
+  {
     id: 'obj-milky-way',
     name: 'Milky Way Galaxy',
     category: 'Galaxy',
-    scaleIndex: 3,
+    scaleIndex: 6,
     distance: '26,670 ly to core',
     summary: 'SBbc barred spiral galaxy, 105,700 ly across, 100–400 billion stars.',
   },
@@ -415,7 +655,8 @@ export const SEARCHABLE_OBJECTS: SearchableObject[] = [
     id: 'obj-andromeda',
     name: 'Andromeda Galaxy (M31)',
     category: 'Galaxy',
-    scaleIndex: 4,
+    scaleIndex: 7,
+    galaxyId: 'andromeda',
     distance: '2.537 Million ly',
     summary: 'Largest spiral galaxy in the Local Group, ~152,000 ly across.',
   },
@@ -423,24 +664,59 @@ export const SEARCHABLE_OBJECTS: SearchableObject[] = [
     id: 'obj-triangulum',
     name: 'Triangulum Galaxy (M33)',
     category: 'Galaxy',
-    scaleIndex: 4,
+    scaleIndex: 7,
+    galaxyId: 'triangulum',
     distance: '2.73 Million ly',
     summary: 'Third-largest member of the Local Group, unbarred SA(s)cd spiral.',
   },
   {
-    id: 'obj-virgo',
-    name: 'Virgo Cluster & Laniakea',
-    category: 'Cluster',
-    scaleIndex: 5,
-    distance: '53.8 Million ly',
-    summary: 'Rich cluster of ~2,000 galaxies anchoring the Virgo/Laniakea Supercluster.',
+    id: 'obj-lmc',
+    name: 'Large Magellanic Cloud (LMC)',
+    category: 'Galaxy',
+    scaleIndex: 7,
+    galaxyId: 'lmc',
+    distance: '163,000 ly',
+    summary: 'Brightest Milky Way satellite galaxy, home to the Tarantula Nebula.',
   },
   {
-    id: 'obj-cosmic-web',
-    name: 'The Cosmic Web',
+    id: 'obj-smc',
+    name: 'Small Magellanic Cloud (SMC)',
+    category: 'Galaxy',
+    scaleIndex: 7,
+    galaxyId: 'smc',
+    distance: '200,000 ly',
+    summary: 'Dwarf irregular satellite galaxy tidally linked to the LMC.',
+  },
+  {
+    id: 'obj-virgo',
+    name: 'Virgo Supercluster',
+    category: 'Cluster',
+    scaleIndex: 8,
+    distance: '53.8 Million ly',
+    summary: 'Flattened supercluster of 100+ galaxy groups anchored by the Virgo Cluster.',
+  },
+  {
+    id: 'obj-laniakea',
+    name: 'Laniakea Supercluster',
+    category: 'Cluster',
+    scaleIndex: 9,
+    distance: '~520 Million ly Ø',
+    summary: 'Gravitational watershed of ~100,000 galaxies flowing toward the Great Attractor.',
+  },
+  {
+    id: 'obj-observable',
+    name: 'Observable Universe',
     category: 'Structure',
-    scaleIndex: 6,
+    scaleIndex: 10,
     distance: '93 Billion ly Ø',
-    summary: 'Large-scale filamentary dark-matter & galaxy network of the observable universe.',
+    summary: 'Large-scale cosmic web of filaments and voids bounded by the CMB horizon.',
+  },
+  {
+    id: 'obj-universe',
+    name: 'The Universe',
+    category: 'Structure',
+    scaleIndex: 11,
+    distance: 'Beyond Horizon',
+    summary: 'The greater spacetime continuum extending beyond our observable horizon.',
   },
 ];

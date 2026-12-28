@@ -261,8 +261,10 @@
 
 .uhud-timeline {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(84px, 1fr));
   gap: 0.35rem;
+  overflow-x: auto;
+  padding-bottom: 2px;
 }
 
 .uhud-stage-btn {
@@ -366,7 +368,7 @@
   }
 
   .uhud-timeline {
-    grid-template-columns: repeat(7, minmax(64px, 1fr));
+    grid-template-columns: repeat(12, minmax(76px, 1fr));
     overflow-x: auto;
   }
 
